@@ -1,0 +1,25 @@
+name: APK yığ
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Zip-i aç və APK yığ
+        run: |
+          unzip -q -o Fizika9-Android.zip
+          cd Fizika9-Android
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Fizika9-apk
+          path: Fizika9-Android/app/build/outputs/apk/release/*.apk
